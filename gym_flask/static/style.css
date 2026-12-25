@@ -1,0 +1,376 @@
+/* ============================================
+   Steelhouse Gym - shared stylesheet
+   ============================================ */
+
+:root {
+  --ink: #14213d;        /* deep navy for text and header */
+  --cobalt: #072c11;     /* main brand colour */
+  --tape: #7c0c16;       /* gym floor tape yellow, used sparingly */
+  --chalk: #f4f6fa;      /* page background */
+  --white: #ffffff;
+  --steel: #5b6478;      /* secondary text */
+  --line: #d9deea;       /* borders */
+
+  --font-head: "Archivo", "Arial Black", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Work Sans", "Segoe UI", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--chalk);
+}
+
+img, svg { max-width: 100%; display: block; }
+
+a { color: var(--cobalt); }
+
+a:focus-visible, button:focus-visible {
+  outline: 3px solid var(--tape);
+  outline-offset: 3px;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-head);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+h1 { font-size: clamp(2.4rem, 6vw, 4.2rem); font-weight: 800; }
+h2 { font-size: clamp(1.6rem, 3.5vw, 2.3rem); font-weight: 800; margin-bottom: 0.75rem; }
+h3 { font-size: 1.25rem; font-weight: 700; margin-bottom: 0.4rem; }
+
+p { max-width: 62ch; }
+
+.wrap {
+  width: min(1100px, 92%);
+  margin-inline: auto;
+}
+
+/* ---------- Header and navigation ---------- */
+
+.site-header {
+  background: var(--ink);
+  border-bottom: 6px solid var(--tape);
+}
+
+.site-header .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+  padding-block: 1rem;
+}
+
+.logo {
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: 1.5rem;
+  color: var(--white);
+  text-decoration: none;
+}
+
+.logo span { color: var(--tape); }
+
+.nav ul {
+  list-style: none;
+  display: flex;
+  gap: 0.25rem;
+  flex-wrap: wrap;
+}
+
+.nav a {
+  display: block;
+  padding: 0.5rem 1rem;
+  color: var(--white);
+  text-decoration: none;
+  font-weight: 500;
+  border-radius: 4px;
+}
+
+.nav a:hover { background: rgba(255, 255, 255, 0.12); }
+
+.nav a[aria-current="page"] {
+  background: var(--cobalt);
+  font-weight: 600;
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  display: inline-block;
+  padding: 0.85rem 1.6rem;
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+  border: 2px solid transparent;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.btn-primary { background: var(--tape); color: var(--ink); }
+.btn-primary:hover { background: #ffe14d; }
+
+.btn-outline { border-color: var(--white); color: var(--white); }
+.btn-outline:hover { background: var(--white); color: var(--ink); }
+
+.btn-blue { background: var(--cobalt); color: var(--white); }
+.btn-blue:hover { background: #1b3be6; }
+
+.btn-row { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.75rem; }
+
+/* ---------- Hero ---------- */
+
+.hero {
+  background: var(--cobalt);
+  color: var(--white);
+  padding-block: clamp(3rem, 9vw, 6.5rem);
+  position: relative;
+  overflow: hidden;
+}
+
+/* floor-tape stripes on the right edge */
+.hero::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: clamp(60px, 14vw, 200px);
+  height: 100%;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--tape) 0 22px,
+    var(--ink) 22px 44px
+  );
+}
+
+.hero p {
+  font-size: 1.2rem;
+  margin-top: 1.25rem;
+  max-width: 48ch;
+}
+
+.hero .wrap { position: relative; z-index: 1; }
+
+.page-title {
+  background: var(--cobalt);
+  color: var(--white);
+  padding-block: clamp(2.5rem, 6vw, 4rem);
+  border-bottom: 6px solid var(--ink);
+}
+
+.page-title p { margin-top: 0.75rem; font-size: 1.15rem; }
+
+/* ---------- Sections ---------- */
+
+section { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+
+.section-white { background: var(--white); }
+
+.section-intro { color: var(--steel); margin-bottom: 2rem; }
+
+.grid {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+.card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--cobalt);
+  padding: 1.5rem;
+}
+
+.section-white .card { background: var(--chalk); }
+
+.card p { color: var(--steel); }
+
+/* ---------- Opening hours table ---------- */
+
+.hours {
+  width: 100%;
+  max-width: 460px;
+  border-collapse: collapse;
+}
+
+.hours th, .hours td {
+  text-align: left;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.hours th { font-weight: 600; }
+
+/* ---------- Call to action band ---------- */
+
+.cta {
+  background: var(--ink);
+  color: var(--white);
+  text-align: left;
+}
+
+.cta p { margin-block: 0.5rem 0; color: #c9d1e6; }
+
+/* ---------- About page ---------- */
+
+.two-col {
+  display: grid;
+  gap: 2.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  align-items: start;
+}
+
+.facts {
+  list-style: none;
+  border-top: 3px solid var(--ink);
+}
+
+.facts li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.facts strong { font-family: var(--font-head); }
+
+.trainer .role {
+  color: var(--cobalt);
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+
+/* ---------- Membership page ---------- */
+
+.plans {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  align-items: stretch;
+}
+
+.plan {
+  background: var(--white);
+  border: 2px solid var(--line);
+  padding: 2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.plan.featured {
+  border-color: var(--cobalt);
+  box-shadow: 8px 8px 0 var(--tape);
+}
+
+.plan .badge {
+  align-self: flex-start;
+  background: var(--tape);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 0.15rem 0.6rem;
+  margin-bottom: 0.75rem;
+}
+
+.price {
+  font-family: var(--font-head);
+  font-size: 2.4rem;
+  font-weight: 800;
+  margin: 0.5rem 0 1rem;
+}
+
+.price small {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--steel);
+}
+
+.plan ul {
+  list-style: none;
+  margin-bottom: 1.5rem;
+  flex-grow: 1;
+}
+
+.plan li {
+  padding: 0.45rem 0 0.45rem 1.6rem;
+  border-bottom: 1px solid var(--line);
+  position: relative;
+}
+
+.plan li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.95rem;
+  width: 0.7rem;
+  height: 0.4rem;
+  border-left: 3px solid var(--cobalt);
+  border-bottom: 3px solid var(--cobalt);
+  transform: rotate(-45deg);
+}
+
+.plan li.no { color: var(--steel); }
+.plan li.no::before { border-color: var(--line); }
+
+.table-scroll { overflow-x: auto; }
+
+.compare {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+  background: var(--white);
+}
+
+.compare th, .compare td {
+  padding: 0.85rem 1rem;
+  text-align: left;
+  border: 1px solid var(--line);
+}
+
+.compare thead th { background: var(--ink); color: var(--white); font-family: var(--font-head); }
+
+.faq details {
+  background: var(--white);
+  border: 1px solid var(--line);
+  padding: 1rem 1.25rem;
+  margin-bottom: 0.75rem;
+  max-width: 760px;
+}
+
+.faq summary { font-weight: 600; cursor: pointer; }
+.faq details p { margin-top: 0.6rem; color: var(--steel); }
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  background: var(--ink);
+  color: #c9d1e6;
+  padding-block: 2rem;
+  font-size: 0.95rem;
+}
+
+.site-footer .wrap {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.site-footer a { color: var(--tape); }
+
+/* ---------- Respect reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

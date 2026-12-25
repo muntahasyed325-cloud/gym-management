@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ gym_name }} | Home</title>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="{{ url_for('home') }}">Steel<span>house</span></a>
+      <nav class="nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="{{ url_for('home') }}" {% if request.path == '/' %}aria-current="page"{% endif %}>Home</a></li>
+          <li><a href="{{ url_for('about') }}" {% if request.path == '/about' %}aria-current="page"{% endif %}>About Us</a></li>
+          <li><a href="{{ url_for('membership') }}" {% if request.path == '/membership' %}aria-current="page"{% endif %}>Membership</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="wrap">
+        <h1>Welcome to {{ gym_name }}</h1>
+        <p>Show up. Get stronger. A full gym with trainers who know your name and equipment that is always maintained.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="{{ url_for('membership') }}">See membership plans</a>
+          <a class="btn btn-outline" href="{{ url_for('about') }}">About the gym</a>
+        </div>
+      </div>
+    </div>
+
+    <section>
+      <div class="wrap">
+        <h2>Gym highlights</h2>
+        <p class="section-intro">Everything you need to train, from your first workout onwards.</p>
+        <div class="grid">
+          {% for item in highlights %}
+          <article class="card">
+            <h3>{{ item.title }}</h3>
+            <p>{{ item.text }}</p>
+          </article>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <section class="section-white">
+      <div class="wrap">
+        <h2>Opening hours</h2>
+        <table class="hours">
+          <tbody>
+            {% for day, time in hours %}
+            <tr><th scope="row">{{ day }}</th><td>{{ time }}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="wrap">
+        <h2>Try a free day pass</h2>
+        <p>Visit once, use every facility and meet the trainers before you decide.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="{{ url_for('membership') }}">Choose a plan</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>&copy; 2026 {{ gym_name }}. All rights reserved.</p>
+      <p>Phone: 0300-0000000 &nbsp;|&nbsp; <a href="mailto:info@steelhousegym.example">info@steelhousegym.example</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>

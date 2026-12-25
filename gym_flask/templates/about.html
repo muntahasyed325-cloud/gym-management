@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ gym_name }} | About Us</title>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="{{ url_for('home') }}">Steel<span>house</span></a>
+      <nav class="nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="{{ url_for('home') }}" {% if request.path == '/' %}aria-current="page"{% endif %}>Home</a></li>
+          <li><a href="{{ url_for('about') }}" {% if request.path == '/about' %}aria-current="page"{% endif %}>About Us</a></li>
+          <li><a href="{{ url_for('membership') }}" {% if request.path == '/membership' %}aria-current="page"{% endif %}>Membership</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-title">
+      <div class="wrap">
+        <h1>About Us</h1>
+        <p>A neighbourhood gym built for people who want to train properly.</p>
+      </div>
+    </div>
+
+    <section>
+      <div class="wrap">
+        <h2>Our mission</h2>
+        <p>{{ mission }}</p>
+      </div>
+    </section>
+
+    <section class="section-white">
+      <div class="wrap">
+        <h2>Facilities</h2>
+        <p class="section-intro">Everything is cleaned several times a day and serviced on a fixed schedule.</p>
+        <div class="grid">
+          {% for f in facilities %}
+          <article class="card">
+            <h3>{{ f.title }}</h3>
+            <p>{{ f.text }}</p>
+          </article>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>Meet the team</h2>
+        <p class="section-intro">Every trainer holds a recognised certification and first-aid training.</p>
+        <div class="grid">
+          {% for t in trainers %}
+          <article class="card trainer">
+            <h3>{{ t.name }}</h3>
+            <p class="role">{{ t.role }}</p>
+            <p>{{ t.info }}</p>
+          </article>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>&copy; 2026 {{ gym_name }}. All rights reserved.</p>
+      <p>Phone: 0300-0000000 &nbsp;|&nbsp; <a href="mailto:info@steelhousegym.example">info@steelhousegym.example</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>
